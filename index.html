@@ -229,6 +229,35 @@
   .contact-meta a:hover{text-decoration:underline}
   .contact-meta p{margin-bottom:6px}
 
+  /* ---------- Quote form ---------- */
+  .quote-form{
+    text-align:left;background:var(--black-soft);border:1px solid rgba(181,149,47,.35);
+    border-top:3px solid var(--gold);padding:30px 28px;margin:0 auto 34px;
+  }
+  .quote-form h3{font-family:'Poppins',sans-serif;font-weight:600;font-size:19px;color:#fff;margin-bottom:6px}
+  .quote-form .qf-intro{font-size:14.5px;color:var(--muted-on-dark);margin-bottom:22px}
+  .qf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .qf-field{display:flex;flex-direction:column;gap:6px}
+  .qf-field.full{grid-column:1/-1}
+  .qf-field label{font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--ivory)}
+  .qf-field label span{color:var(--muted-on-dark);font-weight:400}
+  .qf-field input,.qf-field select,.qf-field textarea{
+    font:inherit;font-size:16px;color:var(--ivory);background:var(--black);
+    border:1px solid #4A463E;border-radius:4px;padding:12px 14px;width:100%;
+  }
+  .qf-field textarea{min-height:92px;resize:vertical}
+  .qf-field select{appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--gold-soft) 50%),linear-gradient(135deg,var(--gold-soft) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+  .qf-field input:focus,.qf-field select:focus,.qf-field textarea:focus{outline:none;border-color:var(--gold)}
+  .qf-field input::placeholder,.qf-field textarea::placeholder{color:#7A7468}
+  .quote-form .btn{width:100%;margin-top:22px;border:0;font-family:inherit}
+  .qf-note{font-size:13px;color:var(--muted-on-dark);margin-top:12px;text-align:center}
+  @media (max-width:600px){
+    .qf-grid{grid-template-columns:1fr}
+    .quote-form{padding:24px 18px}
+  }
+
   /* ---------- Footer ---------- */
   footer{
     background:var(--ivory);border-top:2px solid var(--gold);
@@ -463,6 +492,63 @@
       <h2>Your car's turn.</h2>
       <p>Message with your car, postcode and the service you're after — you'll get a confirmed price and time back the same day.</p>
     </div>
+    <form class="quote-form" id="quote-form" novalidate>
+      <h3>Get a quick quote</h3>
+      <p class="qf-intro">Fill this in and WhatsApp opens with your details ready to send. You'll get a price back the same day.</p>
+      <div class="qf-grid">
+        <div class="qf-field">
+          <label for="qf-name">Your name</label>
+          <input id="qf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="qf-field">
+          <label for="qf-postcode">Postcode</label>
+          <input id="qf-postcode" name="postcode" type="text" autocomplete="postal-code" placeholder="e.g. WS11" required>
+        </div>
+        <div class="qf-field">
+          <label for="qf-car">Car make &amp; model</label>
+          <input id="qf-car" name="car" type="text" placeholder="e.g. Ford Focus" required>
+        </div>
+        <div class="qf-field">
+          <label for="qf-size">Vehicle size</label>
+          <select id="qf-size" name="size" required>
+            <option value="">Choose…</option>
+            <option>Car / Hatchback</option>
+            <option>SUV / Van</option>
+          </select>
+        </div>
+        <div class="qf-field">
+          <label for="qf-service">Service</label>
+          <select id="qf-service" name="service" required>
+            <option value="">Choose…</option>
+            <option>Exterior Only</option>
+            <option>Mini Valet</option>
+            <option>Full Valet</option>
+            <option>Interior Deep Clean</option>
+            <option>Maintenance Wash</option>
+            <option>Paint Correction</option>
+            <option>Ceramic Coating</option>
+            <option>New Car Protection</option>
+            <option>Not sure, need advice</option>
+          </select>
+        </div>
+        <div class="qf-field">
+          <label for="qf-water">Outside tap available?</label>
+          <select id="qf-water" name="water" required>
+            <option value="">Choose…</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+        <div class="qf-field full">
+          <label for="qf-notes">Anything else <span>(optional)</span></label>
+          <textarea id="qf-notes" name="notes" placeholder="Condition, pet hair, stains, swirl marks, preferred days…"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-gold" type="submit">Send on WhatsApp</button>
+      <p class="qf-note">Prefer not to use WhatsApp? Call or text 07951 286545.</p>
+    </form>
+
     <div class="contact-ctas">
       <a class="btn btn-gold" href="https://wa.me/447951286545?text=Hi%2C%20I%27d%20like%20to%20book%20a%20valet" rel="noopener">WhatsApp us</a>
       <a class="btn btn-outline" href="tel:+447951286545">Call 07951 286545</a>
@@ -494,6 +580,23 @@
       document.getElementById('navlinks').classList.remove('open');
       document.querySelector('.nav-toggle').setAttribute('aria-expanded','false');
     });
+  });
+
+  document.getElementById('quote-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const f = this;
+    for (const el of f.querySelectorAll('[required]')) {
+      if (!el.value.trim()) { el.focus(); el.reportValidity && el.reportValidity(); return; }
+    }
+    const v = n => f.elements[n].value.trim();
+    let msg = "Hi, I'd like a quote please.\n\n" +
+      "Name: " + v('name') + "\n" +
+      "Car: " + v('car') + " (" + v('size') + ")\n" +
+      "Service: " + v('service') + "\n" +
+      "Postcode: " + v('postcode') + "\n" +
+      "Outside tap available: " + v('water');
+    if (v('notes')) msg += "\n\nNotes: " + v('notes');
+    window.location.href = 'https://wa.me/447951286545?text=' + encodeURIComponent(msg);
   });
 </script>
 

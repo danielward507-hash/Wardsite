@@ -128,6 +128,9 @@
   .nav-links a{text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
   .nav-links a:hover{color:var(--gold)}
   .nav-links .btn{padding:10px 20px;font-size:14px}
+  .nav-right{display:none;align-items:center;gap:10px}
+  .nav-quote{padding:9px 16px;font-size:14px}
+  #quote-form{scroll-margin-top:84px}
   .nav-toggle{display:none;background:none;border:0;color:var(--black);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
 
   /* ---------- Hero ---------- */
@@ -287,6 +290,7 @@
     .nav-links li{width:100%;text-align:center}
     .nav-links a{display:block;padding:13px}
     .nav-links .btn{margin:8px 24px 0;display:block}
+    .nav-right{display:flex}
     .nav-toggle{display:block}
   }
   @media (max-width:480px){
@@ -304,14 +308,17 @@
       <span class="w1">Ward</span>
       <span class="w2">Detailco.</span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks" onclick="toggleNav(this)">☰</button>
+    <div class="nav-right">
+      <a class="btn btn-gold nav-quote" href="#quote-form">Get a quote</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Menu" onclick="toggleNav(this)">☰</button>
+    </div>
     <ul class="nav-links" id="navlinks">
       <li><a href="#prices">Services &amp; Prices</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#areas">Areas</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a class="btn btn-gold" href="#contact">Book a valet</a></li>
+      <li><a class="btn btn-gold" href="#quote-form">Get a quote</a></li>
     </ul>
   </div>
 </nav>
@@ -395,7 +402,7 @@
 
     <p class="price-note">All prices include travel to your location. Prices may vary depending on vehicle condition. Free quotes available — just get in touch.</p>
     <div class="price-cta">
-      <a class="btn btn-dark" href="#contact">Get a free quote</a>
+      <a class="btn btn-dark" href="#quote-form">Get a free quote</a>
     </div>
   </div>
 </section>

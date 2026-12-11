@@ -254,6 +254,13 @@
     background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
   .qf-field input:focus,.qf-field select:focus,.qf-field textarea:focus{outline:none;border-color:var(--gold)}
   .qf-field input::placeholder,.qf-field textarea::placeholder{color:#7A7468}
+  .qf-photos{
+    grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+    background:var(--black);border:1px solid #4A463E;border-radius:4px;padding:14px;
+  }
+  .qf-photos input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--gold);cursor:pointer}
+  .qf-photos strong{display:block;font-size:14.5px;color:var(--ivory);font-weight:600}
+  .qf-photos span{display:block;font-size:13px;color:var(--muted-on-dark);margin-top:2px}
   .quote-form .btn{width:100%;margin-top:22px;border:0;font-family:inherit}
   .qf-note{font-size:13px;color:var(--muted-on-dark);margin-top:12px;text-align:center}
   @media (max-width:600px){
@@ -551,6 +558,11 @@
           <label for="qf-notes">Anything else <span>(optional)</span></label>
           <textarea id="qf-notes" name="notes" placeholder="Condition, pet hair, stains, swirl marks, preferred days…"></textarea>
         </div>
+        <label class="qf-photos" for="qf-photo">
+          <input id="qf-photo" name="photos" type="checkbox" checked>
+          <span><strong>I'll send a few photos of the car 📷</strong>
+          <span>Photos mean a more accurate price. Once WhatsApp opens, tap the 📎 or camera icon to add them.</span></span>
+        </label>
       </div>
       <button class="btn btn-gold" type="submit">Send on WhatsApp</button>
       <p class="qf-note">Prefer not to use WhatsApp? Call or text 07951 286545.</p>
@@ -603,6 +615,7 @@
       "Postcode: " + v('postcode') + "\n" +
       "Outside tap available: " + v('water');
     if (v('notes')) msg += "\n\nNotes: " + v('notes');
+    if (f.elements['photos'].checked) msg += "\n\nI'll send some photos of the car next 📷";
     window.location.href = 'https://wa.me/447951286545?text=' + encodeURIComponent(msg);
   });
 </script>
